@@ -1,4 +1,4 @@
-export default {
+const config = {
     // 正式环境
     production: {
         api: 'http://mallapi.m.com/',
@@ -20,4 +20,6 @@ export default {
         watch: true,
         noCache: true
     }
-}[process.env.NODE_ENV];
+};
+
+export default config[process.env.NODE_ENV] || config.development;
